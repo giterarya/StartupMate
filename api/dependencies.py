@@ -48,3 +48,27 @@ def get_current_user(
         )
 
     return user
+
+def require_company_admin(
+    company_id: int,
+    current_user: models.User,
+    db: Session
+):
+    membership = db.query(models.Membership).filter(
+        models.Membership.company_id == company_id,
+        models.Membership.user_id == current_user.id
+    ).first()
+
+    if not membership:
+        raise HTTPException(
+            status_code=403,
+            detail="You are not a member of this company"
+        )
+
+    if membership.role not in ["owner", "admin"]:
+        raise HTTPException(
+            status_code=403,
+            detail="Admin or Owner permission required"
+        )
+
+    return membership

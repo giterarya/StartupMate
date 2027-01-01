@@ -22,3 +22,16 @@ class UserResponse(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class CompanyCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=255)
+
+
+class CompanyResponse(BaseModel):
+    id: int
+    name: str
+    slug: str
+
+    model_config = {"from_attributes": True}    
+
