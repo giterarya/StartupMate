@@ -86,4 +86,42 @@ class Membership(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
-    )    
+    )  
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True, index=True
+    )
+
+    company_id: Mapped[int] = mapped_column(
+        ForeignKey("companies.id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    uploaded_by: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    filename: Mapped[str] = mapped_column(
+        String(255), nullable=False
+    )
+
+    stored_filename: Mapped[str] = mapped_column(
+        String(255), unique=True, nullable=False
+    )
+
+    content_type: Mapped[str] = mapped_column(
+        String(100), nullable=False
+    )
+
+    file_size: Mapped[int] = mapped_column(
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )      
